@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Hush Hush Hush",
+  "version": "6.7",
+  "description": "parthbhutka",
+  "permissions": ["storage", "scripting", "activeTab", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Hush Hush Hush",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "start-picker": {
+      "suggested_key": { "default": "Alt+Shift+H" },
+      "description": "Start picking elements to hide on this page"
+    }
+  }
+}

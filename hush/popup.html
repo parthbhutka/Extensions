@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hush</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="avatar" id="avatar" aria-hidden="true">·</div>
+    <div class="who">
+      <div class="domain" id="domain">Hush</div>
+      <div class="sub" id="sub">Rules apply to every page on this domain</div>
+    </div>
+    <label class="switch site-only" title="Turn every rule on this domain on or off">
+      <input type="checkbox" id="enabled" aria-label="Rules active on this domain">
+      <span></span>
+    </label>
+  </header>
+
+  <div class="notice" id="unsupported">Hush works on regular web pages. Open a site, then click the icon again. Your saved sites are below.</div>
+
+  <button id="pick" class="hero site-only">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7.5 17 2.3-7.2L21 11.5z"/></svg>
+    <span>Pick elements to hide</span>
+    <kbd>Alt+Shift+H</kbd>
+  </button>
+
+  <div class="tools site-only">
+    <button id="undo" title="Undo last change"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span>Undo</span></button>
+    <button id="redo" title="Redo"><svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></svg><span>Redo</span></button>
+    <button id="peek" title="Show hidden elements outlined, without removing the rules"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Reveal</span></button>
+    <button id="reset" class="danger" title="Remove every rule for this domain (undo brings them back)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Reset</span></button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="hidden" class="site-only on">Hidden <b id="count-hidden">0</b></button>
+    <button role="tab" data-tab="css" class="site-only">CSS file</button>
+    <button role="tab" data-tab="sites">All sites</button>
+  </nav>
+
+  <section id="tab-hidden" class="panel site-only">
+    <ul id="rules" class="rules"></ul>
+    <div id="empty" class="empty">
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>Nothing hidden on this domain yet.</p>
+      <p class="mute">Pick an element, or add a class below.</p>
+    </div>
+    <div class="add">
+      <input id="addSel" type="text" spellcheck="false" autocomplete="off" placeholder="Class or selector, e.g. cookie-banner">
+      <button id="addBtn">Hide</button>
+    </div>
+  </section>
+
+  <section id="tab-css" class="panel site-only" hidden>
+    <div class="file-head">
+      <span class="filename" id="filename">hush.css</span>
+      <span class="saved" id="saved"></span>
+      <button class="chip" id="copy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg>Copy</button>
+      <button class="chip" id="download"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Save .css</button>
+    </div>
+    <textarea id="cssEditor" spellcheck="false" placeholder=".promo-banner, .newsletter-popup { display: none !important; }"></textarea>
+    <p class="hint">Edit freely. Changes go live on every open tab of this domain as you type.</p>
+  </section>
+
+  <section id="tab-sites" class="panel" hidden>
+    <ul id="sites" class="rules"></ul>
+    <div id="noSites" class="empty" hidden>
+      <div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>No sites saved yet.</p>
+    </div>
+    <div class="file-head foot">
+      <button class="chip" id="export"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Export backup</button>
+      <button class="chip" id="importBtn"><svg viewBox="0 0 24 24"><path d="M12 20V9m0 0l-4 4m4-4l4 4M5 4h14"/></svg>Import</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
